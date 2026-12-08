@@ -117,6 +117,7 @@ const PHOTO_QUERIES = {
   'kogda-vykapyvat-kartofel-sroki-i-priznaki-gotovnosti': 'Potatoes harvest basket',
 
   // Уход
+  'elka-v-gorshke-na-novyy-god-kak-sohranit-posle-prazdnikov': 'File:Christmas Tree caucasian fir 2017.jpg',
   'kak-repotit-komnatnoe-rastenie-poshagovo': 'Repotting houseplant',
   'kak-vybrat-grunt-dlya-komnatnyh-rasteniy': 'Potting soil compost',
   'kak-chasto-polivat-rasteniya': 'Houseplants windowsill pots',
