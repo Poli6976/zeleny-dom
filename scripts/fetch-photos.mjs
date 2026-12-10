@@ -116,6 +116,9 @@ const PHOTO_QUERIES = {
   'chto-poseyat-v-avguste-na-gryadke': 'Germinating radish',
   'kogda-vykapyvat-kartofel-sroki-i-priznaki-gotovnosti': 'Potatoes harvest basket',
 
+  'cvetok-zamerz-po-doroge-iz-magazina-chto-delat':
+    'File:Ruhland, Grenzstr. 3, Zitronenpelargonie mit Nachtfrost-Schäden, Frühling, 02.jpg',
+
   // Уход
   'elka-v-gorshke-na-novyy-god-kak-sohranit-posle-prazdnikov': 'File:Christmas Tree caucasian fir 2017.jpg',
   'kak-repotit-komnatnoe-rastenie-poshagovo': 'Repotting houseplant',
