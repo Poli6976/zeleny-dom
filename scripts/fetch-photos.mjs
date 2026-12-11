@@ -122,6 +122,9 @@ const PHOTO_QUERIES = {
   'litops-iz-magazina-chto-delat-posle-pokupki':
     'File:Lithops gracilidelineata - Flickr - aspidoscelis.jpg',
 
+  'fikus-benjamina-sbrasyvaet-listya-prichiny-i-chto-delat':
+    'File:Blattfall beim Ficus benjamina (10577273353).jpg',
+
   // Уход
   'elka-v-gorshke-na-novyy-god-kak-sohranit-posle-prazdnikov': 'File:Christmas Tree caucasian fir 2017.jpg',
   'kak-repotit-komnatnoe-rastenie-poshagovo': 'Repotting houseplant',
