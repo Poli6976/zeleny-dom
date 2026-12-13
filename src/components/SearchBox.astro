@@ -1,5 +1,5 @@
 ---
-import { ANALYTICS, SITE } from '../site.config.mjs';
+import { ANALYTICS, QUESTION_FORM, SITE } from '../site.config.mjs';
 
 // Личные сообщения каналу (включены в настройках канала 27.11.2026, бесплатно).
 // Нужны, потому что у части посетителей Метрику режет VPN/блокировщик рекламы,
@@ -23,7 +23,10 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
  */
 ---
 
-<div class="search" data-metrika={ANALYTICS.yaMetrikaId} data-tg={tgDirect}>
+<div class="search" data-metrika={ANALYTICS.yaMetrikaId} data-tg={tgDirect}
+  data-form={QUESTION_FORM.url}
+  data-form-field={QUESTION_FORM.queryField}
+>
   <label class="search-label" for="site-search">Что ищете?</label>
   <div class="search-field">
     <input
@@ -197,6 +200,7 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
   }
   .search-results :global(.search-ask a) {
     display: inline-block;
+    margin: 0 8px 8px 0;
     padding: 10px 18px;
     border-radius: 999px;
     background: var(--brand);
@@ -209,7 +213,7 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
     background: var(--brand-dark);
   }
   .search-results :global(.search-ask-note) {
-    margin: 8px 0 0;
+    margin: 0;
     font-size: 0.85rem;
     color: var(--text-soft);
   }
@@ -231,6 +235,8 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
     const submit = root.querySelector('.search-submit');
     const metrikaId = root.dataset.metrika;
     const tgDirect = root.dataset.tg || '';
+    const formUrl = root.dataset.form || '';
+    const formField = root.dataset.formField || '';
 
     /** @type {Array<{t:string,d:string,k:string[],u:string,c:string}>|null} */
     let index = null;
@@ -250,7 +256,7 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
     let placeholderTimer = null;
     function confirmSent() {
       input.value = '';
-      input.placeholder = 'Вопрос отправлен — мы его учли';
+      input.placeholder = 'Пока не нашли — спросите кнопкой ниже';
       clearTimeout(placeholderTimer);
       placeholderTimer = setTimeout(() => {
         input.placeholder = defaultPlaceholder;
@@ -368,35 +374,51 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
       if (document.visibilityState === 'hidden') flushPending();
     });
     /**
-     * Кнопка «Задать вопрос в Telegram» — открывает личные сообщения канала.
+     * Две кнопки под пустой выдачей: личные сообщения канала в Telegram и
+     * Яндекс Форма. Обе не зависят от Метрики, которую режут блокировщики.
      * Вписать текст в чат канала ссылкой Telegram не даёт, поэтому по клику
-     * кладём запрос в буфер обмена: человеку остаётся только вставить.
+     * кладём запрос в буфер обмена; в форму он подставляется сам.
      */
+    function askLink(href, text, goal, onClick) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = text;
+      a.addEventListener('click', () => {
+        if (onClick) onClick();
+        if (typeof window.ym === 'function' && metrikaId) {
+          window.ym(metrikaId, 'reachGoal', goal);
+        }
+      });
+      return a;
+    }
+
     function askBlock(query) {
       const wrap = document.createElement('div');
       wrap.className = 'search-ask';
-      const a = document.createElement('a');
-      a.href = tgDirect;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'Задать вопрос в Telegram';
       const note = document.createElement('p');
       note.className = 'search-ask-note';
-      note.textContent = 'Ответим лично, а по частым вопросам напишем статью.';
-      a.addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard
-            .writeText(query)
-            .then(() => {
-              note.textContent = 'Ваш вопрос скопирован — вставьте его в сообщение.';
-            })
-            .catch(() => {});
-        }
-        if (typeof window.ym === 'function' && metrikaId) {
-          window.ym(metrikaId, 'reachGoal', 'search_ask_telegram');
-        }
-      });
-      wrap.append(a, note);
+      note.textContent = 'Ответим лично тем, кто напишет в Telegram или оставит контакт.';
+      if (formUrl) {
+        const url = new URL(formUrl);
+        if (formField) url.searchParams.set(formField, query);
+        wrap.append(askLink(url.href, 'Отправить вопрос', 'search_ask_form'));
+      }
+      if (tgDirect) {
+        const copy = () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard
+              .writeText(query)
+              .then(() => {
+                note.textContent = 'Ваш вопрос скопирован — вставьте его в сообщение.';
+              })
+              .catch(() => {});
+          }
+        };
+        wrap.append(askLink(tgDirect, 'Задать в Telegram', 'search_ask_telegram', copy));
+      }
+      wrap.append(note);
       return wrap;
     }
 
@@ -409,9 +431,9 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
       clear();
       const p = document.createElement('p');
       p.className = 'search-empty';
-      p.textContent = 'Такой статьи пока нет — мы записали ваш запрос и напишем материал по этой теме.';
+      p.textContent = 'Такой статьи пока нет. Отправьте нам вопрос — по нему напишем материал.';
       box.append(p);
-      if (tgDirect) box.append(askBlock(query));
+      if (formUrl || tgDirect) box.append(askBlock(input.value.trim()));
       box.hidden = false;
 
       if (immediate) {
@@ -491,7 +513,7 @@ const tgDirect = SITE.social?.telegram ? `${SITE.social.telegram}?direct` : '';
     // Клик по статье в выдаче — запрос точно нашёл то, что искали:
     // записываем сразу, не дожидаясь паузы, иначе переход оборвёт отправку.
     box.addEventListener('click', (e) => {
-      // Только статьи выдачи (прямые дети box), не кнопка Telegram.
+      // Только статьи выдачи (прямые дети box), не кнопки вопроса.
       const link = e.target instanceof Element ? e.target.closest('a') : null;
       if (link && link.parentElement === box) {
         clearTimeout(reportTimer);
