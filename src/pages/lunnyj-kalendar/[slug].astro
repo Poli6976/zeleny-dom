@@ -35,6 +35,19 @@ const PART_TEXT = {
   цветок: 'цветы: цветущие комнатные растения, выгонка луковичных',
 };
 
+/** Что по традиции календаря подходит садоводу и цветоводу в день с данной оценкой и «частью растения». */
+function gardenAdvice(d) {
+  if (d.rating === 'forbidden') return 'День покоя: посев и пересадку не планируют. Осмотр растений и полив по необходимости.';
+  if (d.rating === 'bad') return 'Неблагоприятный день: посадки отложить. Подходят прополка, борьба с вредителями, осмотр.';
+  if (d.rating === 'ideal') {
+    if (d.part === 'корень') return 'Корнеплоды, луковичные, пересадка, рыхление.';
+    if (d.part === 'лист') return 'Зелень, листовые культуры, полив и подкормка листовых растений.';
+    if (d.part === 'цветок') return 'Цветы: посев, подкормка, выгонка луковичных.';
+    return 'Плодовые: томаты, перцы, цитрусовые, подкормка.';
+  }
+  return 'Обычные дела. Посев и посадка, если подошёл срок.';
+}
+
 const title = `Лунный посевной календарь на ${cfg.nom} ${cfg.year} года: садовод и цветовод`;
 const description = `Лунный посевной календарь на ${cfg.nom} ${cfg.year} года: таблица по дням, лучшие дни для посева, посадки и пересадки, дни покоя, фазы Луны и знаки зодиака.`;
 const monthTitle = `${cfg.nom} ${cfg.year}`;
@@ -69,20 +82,22 @@ const plantsUrl = `/lunnyj-kalendar/komnatnye-rasteniya/${cfg.slug}/`;
           <thead>
             <tr>
               <th>Число</th>
-              <th>Фаза Луны</th>
+              <th class="col-lunar">Фаза Луны</th>
               <th class="col-lunar">Лунный день</th>
-              <th>Знак зодиака</th>
+              <th class="col-lunar">Знак зодиака</th>
               <th>Статус дня</th>
+              <th>Что подходит</th>
             </tr>
           </thead>
           <tbody>
             {days.map((d) => (
               <tr class={`r-${d.rating}`}>
                 <td>{d.day} {gen}, {d.weekday}</td>
-                <td>{d.phase}</td>
+                <td class="col-lunar">{d.phase}</td>
                 <td class="col-lunar">{d.lunarDay}</td>
-                <td>{d.sign}</td>
+                <td class="col-lunar">{d.sign}</td>
                 <td><strong>{RATING_LABELS[d.rating]}</strong></td>
+                <td>{gardenAdvice(d)}</td>
               </tr>
             ))}
           </tbody>
@@ -151,6 +166,7 @@ const plantsUrl = `/lunnyj-kalendar/komnatnye-rasteniya/${cfg.slug}/`;
           <h2>Лунный календарь на другие месяцы</h2>
           <ul>
             <li><a href={plantsUrl}>{`Лунный календарь цветовода на ${cfg.nom} ${cfg.year} года: комнатные растения`}</a></li>
+            <li><a href="/lunnyj-kalendar/2027/">Лунный посевной календарь на 2027 год: лучшие дни по месяцам</a></li>
             {otherMonths.map((m) => (
               <li><a href={`/lunnyj-kalendar/${m.slug}/`}>{`Лунный посевной календарь на ${m.nom} ${m.year} года`}</a></li>
             ))}
