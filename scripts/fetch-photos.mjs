@@ -37,6 +37,7 @@ const UA = 'RastiDomaBot/1.0 (https://rasti-doma.ru; rasti-doma@yandex.com)';
 const PHOTO_QUERIES = {
   // Комнатные растения
   'aloe-vera-uhod-v-domashnih-usloviyah': 'Aloe vera potted plant',
+  'kalateya-ornata-uhod-v-domashnih-usloviyah': 'Goeppertia ornata leaves',
   'anturium-uhod-i-cvetenie': 'Anthurium andraeanum flower',
   'dracena-uhod-poliv-i-obrezka': 'Dracaena marginata plant',
   'fialka-senpoliya-uhod-i-obilnoe-cvetenie': 'Saintpaulia ionantha flower',
