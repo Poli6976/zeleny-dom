@@ -35,6 +35,7 @@ const UA = 'RastiDomaBot/1.0 (https://rasti-doma.ru; rasti-doma@yandex.com)';
  * по русским запросам Commons часто возвращает случайные снимки.
  */
 const PHOTO_QUERIES = {
+  'mikrozelen-na-podokonnike-kak-vyrastit': 'File:Sunflower microgreens 01.jpg',
   // Комнатные растения
   'aloe-vera-uhod-v-domashnih-usloviyah': 'Aloe vera potted plant',
   'kalateya-ornata-uhod-v-domashnih-usloviyah': 'Goeppertia ornata leaves',
