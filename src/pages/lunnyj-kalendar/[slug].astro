@@ -13,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const { cfg } = Astro.props;
+const next = MONTHS[MONTHS.findIndex((m) => m.slug === cfg.slug) + 1];
 const days = lunarMonth(cfg.year, cfg.month);
 const gen = cfg.gen;
 const otherMonths = MONTHS.filter((m) => m.slug !== cfg.slug);
@@ -63,6 +64,9 @@ const plantsUrl = `/lunnyj-kalendar/komnatnye-rasteniya/${cfg.slug}/`;
         дням, лучшие дни и дни покоя. Только комнатные растения — в календаре
         <a href={plantsUrl}>цветовода на {monthTitle}</a>.
       </p>
+      {next && (
+        <p><strong><a href={`/lunnyj-kalendar/${next.slug}/`}>{`Следующий месяц: календарь на ${next.nom} ${next.year} года →`}</a></strong></p>
+      )}
     </div>
   </section>
 

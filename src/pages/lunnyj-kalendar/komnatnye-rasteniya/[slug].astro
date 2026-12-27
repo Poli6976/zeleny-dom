@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { cfg } = Astro.props;
+const next = MONTHS[MONTHS.findIndex((m) => m.slug === cfg.slug) + 1];
 const days = lunarMonth(cfg.year, cfg.month);
 const gen = cfg.gen;
 const monthTitle = `${cfg.nom} ${cfg.year}`;
@@ -66,6 +67,9 @@ const transplantText = rootIdeal.length
         дни считаются днями покоя и когда лучше только осмотреть растения. Для садовода и огородника
         есть <a href={gardenUrl}>посевной календарь на {monthTitle}</a>.
       </p>
+      {next && (
+        <p><strong><a href={`/lunnyj-kalendar/komnatnye-rasteniya/${next.slug}/`}>{`Следующий месяц: календарь цветовода на ${next.nom} ${next.year} года →`}</a></strong></p>
+      )}
     </div>
   </section>
 
