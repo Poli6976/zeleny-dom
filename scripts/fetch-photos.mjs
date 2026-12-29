@@ -35,6 +35,7 @@ const UA = 'RastiDomaBot/1.0 (https://rasti-doma.ru; rasti-doma@yandex.com)';
  * по русским запросам Commons часто возвращает случайные снимки.
  */
 const PHOTO_QUERIES = {
+  'eustoma-iz-semyan-kogda-seyat-i-kak-vyrastit': 'File:Eustoma russellianum cultivar 1DS-II 3-7675.jpg',
   'mikrozelen-na-podokonnike-kak-vyrastit': 'File:Sunflower microgreens 01.jpg',
   // Комнатные растения
   'aloe-vera-uhod-v-domashnih-usloviyah': 'Aloe vera potted plant',
